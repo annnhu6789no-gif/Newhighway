@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyễn Phương Anh - 12A13</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e6d8eb;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:'Patrick Hand',cursive;padding:20px;overflow-x:hidden}
+  .card{position:relative;width:100%;max-width:400px;background:radial-gradient(circle,#fff 55%,#cbb3d6 100%);border-radius:16px;padding:35px 25px;text-align:center;box-shadow:0 10px 25px rgba(106,27,154,.15)}
+  .flex-c{display:flex;justify-content:center;align-items:center}
+  h1,.cls{font-family:'Lobster',cursive;color:#c62828;font-weight:400}
+  h1{font-size:42px;line-height:1.15;margin:6px 0 4px}
+  .cls{font-size:26px;margin-bottom:8px}
+  .notes{font-size:22px;color:#222;margin-bottom:18px;letter-spacing:8px}
+  .list{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+  .box{height:35px;border:2px solid #9c27b0;border-radius:10px;font-family:'Lobster',cursive;font-size:19px;color:#001f5b;background:rgba(255,255,255,.65);transition:.2s}
+  .box:hover{transform:scale(1.02);background:rgba(243,229,245,.9)}
+  .bean{margin:0 auto 14px;transition:.3s}
+  .bean:hover{transform:rotate(25deg) scale(1.15)}
+  .q1{font-size:23px;color:#1f1f1f;margin-bottom:14px}
+  .q2{font-size:24px;color:#1f1f1f;margin-bottom:16px}
+  .btn{background:linear-gradient(135deg,#6a1b9a,#4a148c);color:#fff;font-family:'Patrick Hand',cursive;font-size:20px;padding:8px 34px;border-radius:25px;border:none;cursor:pointer;box-shadow:0 4px 10px rgba(74,20,140,.3);transition:.25s;margin-top:14px}
+  .btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,#7b1fa2,#6a1b9a)}
+  .btn:active{transform:scale(.95)}
+  .petal{position:fixed;top:-30px;pointer-events:none;z-index:99;border-radius:15px 0;animation:fall linear forwards}
+  @keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.95}50%{transform:translateY(50vh) translateX(var(--x)) rotate(180deg)}100%{transform:translateY(105vh) translateX(calc(var(--x)*-.5)) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="flex-c">
+    <svg width="42" height="48" viewBox="0 0 60 70"><path d="M30 34V64" stroke="#2e7d32" stroke-width="3"/><path d="M30 52C20 48 15 54 18 60C23 62 28 57 30 52Z" fill="#388e3c"/><path d="M30 48C40 44 45 50 42 56C37 58 32 53 30 48Z" fill="#2e7d32"/><circle cx="22" cy="19" r="9" fill="#7b1fa2"/><circle cx="38" cy="19" r="9" fill="#8e24aa"/><circle cx="19" cy="29" r="9" fill="#9c27b0"/><circle cx="41" cy="29" r="9" fill="#ab47bc"/><circle cx="30" cy="34" r="10" fill="#6a1b9a"/><circle cx="30" cy="26" r="3.5" fill="#ffca28"/></svg>
+  </div>
+  <h1>Nguyễn Phương<br>Anh</h1>
+  <div class="cls">12a13</div>
+  <div class="notes">♫ ♪</div>
+  <div class="list">
+    <div class="box flex-c">Quan sát, chiêm ngưỡng</div>
+    <div class="box flex-c">Mô hình không gian</div>
+    <div class="box flex-c">Làm nhạc và thiết kế</div>
+    <div class="box flex-c">Chu du, tự do</div>
+  </div>
+  <div class="bean flex-c">
+    <svg width="26" height="32" viewBox="0 0 36 44"><g transform="rotate(-18 18 22)"><ellipse cx="18" cy="22" rx="13" ry="18" fill="#5D3A1A" stroke="#3E2510" stroke-width="2"/><path d="M18 5C14 14 22 28 18 39" stroke="#2B1708" stroke-width="2.5" stroke-linecap="round"/></g></svg>
+  </div>
+  <div class="q1">Tình tứ mang từ tính</div>
+  <div class="q2">Don't forget your life</div>
+  <div class="flex-c">
+    <svg width="56" height="60" viewBox="0 0 80 85"><path d="M24 32L40 76M56 32L40 76M40 24V78" stroke="#2e7d32" stroke-width="3"/><path d="M35 58C23 53 16 59 20 65C26 67 32 62 35 58Z" fill="#388e3c"/><path d="M45 58C57 53 64 59 60 65C54 67 48 62 45 58Z" fill="#2e7d32"/><path d="M34 62H46" stroke="#7b1fa2" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="30" r="11" fill="#8e24aa"/><circle cx="22" cy="30" r="3" fill="#ffca28"/><circle cx="58" cy="30" r="11" fill="#9c27b0"/><circle cx="58" cy="30" r="3" fill="#ffca28"/><circle cx="40" cy="20" r="13" fill="#6a1b9a"/><circle cx="40" cy="20" r="3.5" fill="#ffca28"/></svg>
+  </div>
+  <button type="button" class="btn" id="btn">Press It</button>
+</div>
+<script>
+  document.getElementById('btn').addEventListener('click', function() {
+    const c = ['#9c27b0','#ab47bc','#ba68c8','#7e57c2','#ce93d8'];
+    for(let i=0;i<35;i++) setTimeout(function(){
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const s = Math.random()*10+10, d = Math.random()*2.5+2.5;
+      p.style.width = s+'px';
+      p.style.height = (s*1.3)+'px';
+      p.style.left = (Math.random()*100)+'vw';
+      p.style.background = c[i%5];
+      p.style.animationDuration = d+'s';
+      p.style.setProperty('--x', ((Math.random()-.5)*160)+'px');
+      document.body.appendChild(p);
+      setTimeout(function(){ p.remove(); }, d*1000);
+    }, i*60);
+  });
+</script>
+</body>
+</html>
